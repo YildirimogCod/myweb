@@ -1,0 +1,374 @@
+.section {
+  position: relative;
+  z-index: var(--z-content);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px var(--space-xl) var(--space-xl);
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+/* ── Left column ── */
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.systemLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00ff88;
+  box-shadow: 0 0 8px #00ff88;
+  animation: status-blink 2s ease-in-out infinite;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.5vw, 60px);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--color-text-primary);
+  text-shadow: 0 0 30px rgba(0, 212, 255, 0.25);
+  letter-spacing: 0.04em;
+}
+
+.typewriterRow {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-body);
+  font-size: clamp(18px, 2.5vw, 26px);
+  font-weight: 500;
+  color: var(--color-cyan);
+  min-height: 36px;
+}
+
+.typewriterCursor {
+  color: var(--color-cyan);
+  animation: blink-cursor 0.8s step-end infinite;
+  margin-left: 2px;
+}
+
+.bio {
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+.buttons {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-top: var(--space-sm);
+}
+
+.btnPrimary {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, var(--color-cyan), var(--color-blue));
+  border: none;
+  border-radius: 4px;
+  color: #020b18;
+  box-shadow: var(--shadow-glow-sm);
+  transition: box-shadow var(--transition-medium), transform var(--transition-fast);
+}
+
+.btnPrimary:hover {
+  box-shadow: var(--shadow-glow-md);
+  transform: translateY(-2px);
+}
+
+.btnSecondary {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 13px 32px;
+  background: transparent;
+  border: var(--border-glow-strong);
+  border-radius: 4px;
+  color: var(--color-cyan);
+  transition: background var(--transition-medium), box-shadow var(--transition-medium), transform var(--transition-fast);
+}
+
+.btnSecondary:hover {
+  background: rgba(0, 212, 255, 0.08);
+  box-shadow: var(--shadow-glow-sm);
+  transform: translateY(-2px);
+}
+
+.stats {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  margin-top: var(--space-xs);
+}
+
+.stat {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-muted);
+  padding: 5px 12px;
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  border-radius: 2px;
+  letter-spacing: 0.08em;
+}
+
+.stat strong {
+  color: var(--color-cyan);
+  font-weight: 400;
+}
+
+/* ── Right column — Avatar ── */
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.avatarWrap {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border-style: solid;
+}
+
+.ringOuter {
+  width: 100%;
+  height: 100%;
+  border-width: 1px;
+  border-color: rgba(0, 212, 255, 0.18);
+  animation: rotate-ring 18s linear infinite;
+}
+
+.ringMiddle {
+  width: 82%;
+  height: 82%;
+  border-width: 1px;
+  border-style: dashed;
+  border-color: rgba(0, 128, 255, 0.25);
+  animation: rotate-ring-reverse 12s linear infinite;
+}
+
+.ringInner {
+  width: 68%;
+  height: 68%;
+  border-width: 1px;
+  border-color: rgba(0, 212, 255, 0.3);
+}
+
+/* ── Spinning arc spinners (outside avatarPlaceholder, inside avatarWrap) ── */
+.arcSpinner1 {
+  position: absolute;
+  z-index: 3;
+  width: 76%;
+  height: 76%;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top: 2px solid var(--color-cyan);
+  border-right: 2px solid rgba(0, 212, 255, 0.25);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+  animation: rotate-ring 3s linear infinite;
+}
+
+.arcSpinner2 {
+  position: absolute;
+  z-index: 3;
+  width: 68%;
+  height: 68%;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-bottom: 2px solid var(--color-blue);
+  border-left: 2px solid rgba(0, 128, 255, 0.2);
+  box-shadow: 0 0 10px rgba(0, 128, 255, 0.25);
+  animation: rotate-ring-reverse 5s linear infinite;
+}
+
+.arcSpinner3 {
+  position: absolute;
+  z-index: 3;
+  width: 60%;
+  height: 60%;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  border-top: 1.5px solid rgba(0, 212, 255, 0.5);
+  border-bottom: 1.5px solid rgba(0, 128, 255, 0.3);
+  animation: rotate-ring 7s linear infinite;
+}
+
+.avatarImg {
+  position: relative;
+  z-index: 4;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-cyan);
+  box-shadow: var(--shadow-glow-sm);
+}
+
+.avatarPlaceholder {
+  position: relative;
+  z-index: 4;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #07203a 0%, #020b18 65%);
+  border: 1.5px solid rgba(0, 212, 255, 0.5);
+  box-shadow:
+    0 0 18px rgba(0, 212, 255, 0.25),
+    inset 0 0 30px rgba(0, 212, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.initials {
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 900;
+  color: var(--color-text-primary);
+  letter-spacing: 2px;
+  text-shadow:
+    0 0 20px rgba(0, 212, 255, 0.6),
+    0 0 50px rgba(0, 212, 255, 0.25);
+  animation: pulse-glow-text 3s ease-in-out infinite;
+  user-select: none;
+}
+
+/* tick marks on outer ring */
+.tick {
+  position: absolute;
+  background: var(--color-cyan);
+  animation: data-tick 2s ease-in-out infinite;
+}
+.tick:nth-child(1) { top: 0; left: 50%; transform: translateX(-50%); width: 6px; height: 3px; animation-delay: 0s; }
+.tick:nth-child(2) { right: 0; top: 50%; transform: translateY(-50%); width: 3px; height: 6px; animation-delay: 0.5s; }
+.tick:nth-child(3) { bottom: 0; left: 50%; transform: translateX(-50%); width: 6px; height: 3px; animation-delay: 1s; }
+.tick:nth-child(4) { left: 0; top: 50%; transform: translateY(-50%); width: 3px; height: 6px; animation-delay: 1.5s; }
+
+/* radar ping */
+.radarWrap {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 80px;
+  pointer-events: none;
+}
+
+.ping {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--color-cyan);
+  animation: radar-ping 2.4s ease-out infinite;
+}
+
+.ping:nth-child(2) {
+  animation-delay: 1.2s;
+}
+
+/* scroll indicator */
+.scrollHint {
+  position: absolute;
+  bottom: var(--space-lg);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.chevron {
+  width: 10px;
+  height: 10px;
+  border-right: 1px solid var(--color-cyan);
+  border-bottom: 1px solid var(--color-cyan);
+  transform: rotate(45deg);
+  animation: bounce-down 1.6s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 100px var(--space-md) var(--space-xl);
+  }
+
+  .inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .left {
+    align-items: center;
+  }
+
+  .bio {
+    max-width: 100%;
+  }
+
+  .right {
+    order: -1;
+  }
+
+  .avatarWrap {
+    width: 220px;
+    height: 220px;
+  }
+
+  .avatarImg,
+  .avatarPlaceholder {
+    width: 130px;
+    height: 130px;
+  }
+
+  .initials {
+    font-size: 34px;
+  }
+}

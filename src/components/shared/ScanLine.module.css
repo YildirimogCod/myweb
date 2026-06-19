@@ -1,0 +1,10 @@
+.scanLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.6), transparent);
+  pointer-events: none;
+  z-index: 5;
+  animation: scan-line var(--duration, 2s) var(--delay, 0s) ease-in forwards;
+}

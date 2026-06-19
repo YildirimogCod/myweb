@@ -1,0 +1,43 @@
+.corners {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.corner {
+  position: absolute;
+  width: var(--hud-size, 20px);
+  height: var(--hud-size, 20px);
+  border-color: var(--hud-color, var(--color-cyan));
+  border-style: solid;
+  opacity: 0.8;
+  transition: opacity var(--transition-medium);
+}
+
+.corners:hover .corner {
+  opacity: 1;
+}
+
+.topLeft {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+
+.topRight {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+}
+
+.bottomLeft {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2px 2px;
+}
+
+.bottomRight {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+}

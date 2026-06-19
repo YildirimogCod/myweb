@@ -1,0 +1,84 @@
+.section {
+  position: relative;
+  z-index: var(--z-content);
+  padding: var(--space-2xl) var(--space-xl);
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.headerLine {
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-cyan), transparent);
+  width: 0;
+  transition: width 0.8s ease-out;
+}
+
+.headerLine.visible {
+  width: 80px;
+}
+
+.headerTitle {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: 0.08em;
+}
+
+.headerNum {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-text-muted);
+  letter-spacing: 0.1em;
+}
+
+.subHeader {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+}
+
+.feGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.beGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+@media (max-width: 1024px) {
+  .feGrid,
+  .beGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: var(--space-2xl) var(--space-md);
+  }
+
+  .feGrid,
+  .beGrid {
+    grid-template-columns: 1fr;
+  }
+}

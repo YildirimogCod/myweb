@@ -1,0 +1,178 @@
+.section {
+  position: relative;
+  z-index: var(--z-content);
+  padding: var(--space-2xl) var(--space-xl);
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ── Section header ── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.headerLine {
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-cyan), transparent);
+  animation: glow-line-grow 0.8s ease-out forwards;
+  width: 0;
+}
+
+.headerLine.visible {
+  width: 80px;
+}
+
+.headerTitle {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.headerNum {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-text-muted);
+  letter-spacing: 0.1em;
+}
+
+/* ── Grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+/* ── Terminal panel ── */
+.terminal {
+  position: relative;
+  background: rgba(4, 17, 31, 0.8);
+  border: var(--border-glow);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.terminalBar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  background: rgba(0, 212, 255, 0.05);
+  border-bottom: var(--border-glow);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dotRed    { background: #ff5f57; }
+.dotYellow { background: #febc2e; }
+.dotGreen  { background: #28c840; }
+
+.terminalTitle {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
+  letter-spacing: 0.08em;
+}
+
+.terminalBody {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: flicker 8s ease-in-out infinite;
+}
+
+.termRow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  display: flex;
+  gap: var(--space-sm);
+  color: var(--color-text-secondary);
+}
+
+.termPrompt {
+  color: var(--color-cyan);
+  flex-shrink: 0;
+}
+
+.termKey {
+  color: var(--color-text-muted);
+  min-width: 110px;
+  flex-shrink: 0;
+}
+
+.termVal {
+  color: var(--color-text-primary);
+}
+
+/* ── Passion cards ── */
+.passionGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.passionCard {
+  position: relative;
+  background: var(--color-bg-card);
+  border: var(--border-glow);
+  border-radius: 8px;
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform var(--transition-medium), border-color var(--transition-medium), box-shadow var(--transition-medium);
+  overflow: hidden;
+}
+
+.passionCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 212, 255, 0.6);
+  box-shadow: var(--shadow-glow-sm);
+}
+
+.passionIcon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.passionName {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-cyan);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.passionDesc {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: var(--space-2xl) var(--space-md);
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
